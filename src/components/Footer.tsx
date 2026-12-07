@@ -25,7 +25,8 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-             Hello netlify, I am a software engineer and I build apps and websites. I am passionate about creating high-quality software that solves real-world problems. I am always looking for new challenges and opportunities to learn and grow as a developer.
+              We build reliable Android applications and fast, modern websites
+              designed around real-world workflows, clarity, and user privacy.
             </p>
           </div>
 
