@@ -135,12 +135,12 @@ export const APPS_DATA: AppItem[] = [
       },
     ],
     privacyPolicy: {
-      effectiveDate: "January 1, 2026",
+      effectiveDate: "January 2026",
       summary:
-        "Speak Anything Android app never saves your device information, messages, contacts, location, or any other personal data on any server. Your device stays your device — we don't track it, store it, or share it.",
+        "Transparency is our priority. Read our complete policy to understand how we protect you and your data.",
       sections: [
         {
-          heading: "1. We Do NOT Save Your Data",
+          heading: "1. Privacy Policy — We Do NOT Save Your Data",
           body: [
             "Speak Anything Android app never saves your device information, messages, contacts, location, or any other personal data on any server. Your device stays your device — we don't track it, store it, or share it.",
           ],
@@ -161,11 +161,16 @@ export const APPS_DATA: AppItem[] = [
           body: [
             "Important Warning: Our consultants will never ask for any personal details or financial information. If a consultant asks for such details during your consultancy or therapy session, please share only relevant information — never share everything.",
             "User Responsibility: In case of any privacy leak, the user will be responsible for sharing the details. The company never shares your details with any consultant or any third party. You are in full control of what you choose to share during your session.",
-            "Safety Guidelines: Never share bank account or credit card details; Do not share OTPs, passwords, or PINs; Avoid sharing your full address or identity documents; Share only information relevant to your consultation; Report any consultant who asks for personal/financial details.",
+            "Safety Guidelines:",
+            "• Never share bank account or credit card details",
+            "• Do not share OTPs, passwords, or PINs",
+            "• Avoid sharing your full address or identity documents",
+            "• Share only information relevant to your consultation",
+            "• Report any consultant who asks for personal/financial details",
           ],
         },
         {
-          heading: "4. Conversation Policy",
+          heading: "4. Conversation Policy — How We Handle Your Conversations",
           body: [
             "Conversation Storage & Monitoring: Conversations will be saved on the server for company monitoring purposes only. This is to ensure the quality of service and safety of our users. These conversations will never be shared with anyone — not even with the consultant or any third party.",
             "Auto-Deletion: All conversation records are automatically deleted after 30 days from the server. No permanent record is kept.",
@@ -173,15 +178,53 @@ export const APPS_DATA: AppItem[] = [
           ],
         },
         {
-          heading: "5. Questions & Support",
+          heading: "5. Refund Policy",
           body: [
-            "If you have any questions or concerns regarding our Privacy Policy, please contact us at support@speakanything.com or sweetappsmail@gmail.com.",
+            "Eligible for Disconnect: In case of a technical issue or bad consultant behaviour, you can disconnect the conversation within one minute. The service charge will not be applied if you disconnect promptly.",
+            "Refund Request Rejection: If the conversation goes on for a longer duration and then you want to complain about the consultant or ask for a refund, the request will be rejected. Please disconnect immediately whenever you feel low or less interested in the conversation. Do not continue a session you are unhappy with.",
+            "Google Play Refund Warning: In case of a Google Play refund request, if the user has already used the service, the consumed balance will be deducted and may result in a negative wallet balance. Please make sure to recharge your wallet before using any service to avoid negative balance issues.",
+            "Key Takeaway: Disconnect immediately if you're not satisfied with the service. Don't continue a session hoping for a refund later. The sooner you disconnect (within 1 minute), the better your chances of avoiding charges.",
+          ],
+        },
+        {
+          heading: "6. Defaulter Policy (Negative Balance & Account Restrictions)",
+          body: [
+            "Defaulter User Warning: In case of a negative balance or negative wallet amount, the user will be marked as a defaulter. Additionally, the user's device will also be flagged, meaning no other person can use the same device for our services.",
+            "Consequences of Being a Defaulter:",
+            "• Your account will be permanently suspended",
+            "• Your device will be blocked from creating new accounts",
+            "• No other user can use the same device for Speak Anything services",
+            "• Outstanding negative balance must be cleared to restore access",
+            "How to Avoid Becoming a Defaulter:",
+            "• Always recharge your wallet before using any service",
+            "• Recharge the wallet before deleting or logging out of your profile",
+            "• Never leave your wallet with a negative balance",
+            "• Monitor your wallet balance during long sessions",
+          ],
+        },
+        {
+          heading: "7. Terms & Conditions",
+          body: [
+            "1. Acceptance of Terms: By downloading and using the Speak Anything app, you agree to be bound by these Terms & Conditions, Privacy Policy, Refund Policy, and Defaulter Policy as outlined on this page.",
+            "2. Service Description: Speak Anything provides one-to-one human consultancy and therapy services via chat and call. All consultants are real human beings — 0% AI is used in any conversation.",
+            "3. User Responsibility: Users are responsible for maintaining sufficient wallet balance before initiating any service. Users must not share sensitive personal or financial information with consultants beyond what is relevant to the consultation.",
+            "4. Consultant Conduct: Consultants are prohibited from asking for personal details, financial information, or any data beyond the scope of the consultation. Report any violation immediately.",
+            "5. Service Charges: Service charges are deducted from the user's in-app wallet. Charges apply per session based on duration. Users must maintain a positive wallet balance at all times.",
+            "6. Account Termination: Speak Anything reserves the right to terminate or suspend accounts that violate these terms, maintain negative balances, or engage in abusive behaviour toward consultants.",
+            "7. Limitation of Liability: Speak Anything is a platform that connects users with human consultants. The company is not liable for any advice given by consultants. Speak Anything is not a substitute for professional medical or psychological treatment.",
+            "8. Changes to Terms: Speak Anything reserves the right to modify these terms at any time. Users will be notified of significant changes through the app. Continued use of the service constitutes acceptance of updated terms.",
+          ],
+        },
+        {
+          heading: "8. Have Questions About Our Policies?",
+          body: [
+            "If you have any questions or concerns regarding our Privacy Policy, Terms & Conditions, or Refund Policy, please don't hesitate to contact us at support@speakanything.com or sweetappsmail@gmail.com.",
           ],
         },
       ],
     },
     refundPolicy: {
-      effectiveDate: "January 1, 2026",
+      effectiveDate: "January 2026",
       summary:
         "Understand our consultation disconnect rules, Google Play refund terms, and wallet defaulter policy for Speak Anything.",
       sections: [
@@ -213,21 +256,29 @@ export const APPS_DATA: AppItem[] = [
           heading: "5. Defaulter Policy (Negative Balance & Account Restrictions)",
           body: [
             "Defaulter User Warning: In case of a negative balance or negative wallet amount, the user will be marked as a defaulter. Additionally, the user's device will also be flagged, meaning no other person can use the same device for our services.",
-            "Consequences of Being a Defaulter: Your account will be permanently suspended; Your device will be blocked from creating new accounts; No other user can use the same device for Speak Anything services; Outstanding negative balance must be cleared to restore access.",
-            "How to Avoid Becoming a Defaulter: Always recharge your wallet before using any service; Recharge the wallet before deleting or logging out of your profile; Never leave your wallet with a negative balance; Monitor your wallet balance during long sessions.",
+            "Consequences of Being a Defaulter:",
+            "• Your account will be permanently suspended",
+            "• Your device will be blocked from creating new accounts",
+            "• No other user can use the same device for Speak Anything services",
+            "• Outstanding negative balance must be cleared to restore access",
+            "How to Avoid Becoming a Defaulter:",
+            "• Always recharge your wallet before using any service",
+            "• Recharge the wallet before deleting or logging out of your profile",
+            "• Never leave your wallet with a negative balance",
+            "• Monitor your wallet balance during long sessions",
           ],
         },
       ],
     },
     termsPolicy: {
-      effectiveDate: "January 1, 2026",
+      effectiveDate: "January 2026",
       summary:
         "General terms for using Speak Anything one-to-one human consultancy and therapy services.",
       sections: [
         {
           heading: "1. Acceptance of Terms",
           body: [
-            "By downloading and using the Speak Anything app, you agree to be bound by these Terms & Conditions, Privacy Policy, Refund Policy, and Defaulter Policy.",
+            "By downloading and using the Speak Anything app, you agree to be bound by these Terms & Conditions, Privacy Policy, Refund Policy, and Defaulter Policy as outlined on this page.",
           ],
         },
         {

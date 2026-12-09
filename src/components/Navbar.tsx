@@ -44,7 +44,7 @@ export function Navbar() {
           ))}
           <Link
             href="/#apps"
-            className="rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 hover:shadow"
+            className="rounded-full bg-gradient-to-r from-indigo-600 to-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md"
           >
             Explore Apps
           </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
             <Link
               href="/#apps"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 rounded-full bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-1 rounded-full bg-gradient-to-r from-indigo-600 to-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:opacity-95"
             >
               Explore Apps
             </Link>
