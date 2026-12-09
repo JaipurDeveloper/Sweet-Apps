@@ -8,8 +8,14 @@ export interface PolicySection {
   body: string[];
 }
 
+export interface PolicyDocument {
+  effectiveDate: string;
+  summary: string;
+  sections: PolicySection[];
+}
+
 export interface AppItem {
-  slug: "speak-anything" | "mysolar-supervisor";
+  slug: "speakanything" | "mysolarsupervisor";
   name: string;
   tagline: string;
   shortDescription: string;
@@ -20,14 +26,21 @@ export interface AppItem {
   playStoreUrl: string;
   version: string;
   accentColor: "emerald" | "amber";
+  seo: {
+    title: string;
+    description: string;
+    keywords: string[];
+  };
   highlights: string[];
   features: AppFeature[];
-  privacyPolicy: {
-    effectiveDate: string;
-    summary: string;
-    sections: PolicySection[];
-  };
+  privacyPolicy: PolicyDocument;
+  refundPolicy: PolicyDocument;
+  termsPolicy: PolicyDocument;
 }
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://sweetapp.studio";
 
 export const COMPANY_INFO = {
   name: "Sweet App",
@@ -67,7 +80,7 @@ export const COMPANY_INFO = {
 
 export const APPS_DATA: AppItem[] = [
   {
-    slug: "speak-anything",
+    slug: "speakanything",
     name: "Speak Anything",
     tagline: "Online Consultation for Hypertension, Mental Health & Depression",
     shortDescription:
@@ -76,11 +89,24 @@ export const APPS_DATA: AppItem[] = [
       "Speak Anything is an Android health and wellness consultation application built by Sweet App. It connects users with qualified online consultants for blood pressure (hypertension) guidance, mental health support, and depression care—providing a calm, private, and accessible space to speak openly and receive structured guidance from anywhere.",
     category: "Health & Teleconsultation",
     platform: "Android",
-    packageId: "com.sweetapp.speakanything",
+    packageId: "com.sweetapps.talkme",
     playStoreUrl:
-      "https://play.google.com/store/apps/details?id=com.sweetapp.speakanything",
+      "https://play.google.com/store/apps/details?id=com.sweetapps.talkme",
     version: "1.4.0",
     accentColor: "emerald",
+    seo: {
+      title: "Speak Anything — Online Hypertension, Mental Health & Depression Consultation App",
+      description:
+        "Speak Anything by Sweet App provides private online consultation for hypertension, mental health, and depression on Android. View app details, Play Store link, privacy policy, and refund policy.",
+      keywords: [
+        "Speak Anything",
+        "Sweet App",
+        "online consultation",
+        "hypertension consultation app",
+        "mental health app",
+        "depression support Android app",
+      ],
+    },
     highlights: [
       "Private 1-on-1 online consultations",
       "Specialized support for hypertension & blood pressure care",
@@ -111,52 +137,147 @@ export const APPS_DATA: AppItem[] = [
     privacyPolicy: {
       effectiveDate: "January 1, 2026",
       summary:
-        "Speak Anything treats your health and mental wellbeing information with strict confidentiality. We collect only the minimum information required to schedule and deliver online consultations, and we never sell your personal or health data.",
+        "Speak Anything Android app never saves your device information, messages, contacts, location, or any other personal data on any server. Your device stays your device — we don't track it, store it, or share it.",
       sections: [
         {
-          heading: "1. Information We Collect",
+          heading: "1. We Do NOT Save Your Data",
           body: [
-            "When you create an account or book a consultation in Speak Anything, we may collect your name, contact details (such as email address or phone number), and appointment preferences.",
-            "Information you voluntarily share regarding hypertension readings, mental health concerns, or depression support is used strictly to facilitate your requested consultation.",
+            "Speak Anything Android app never saves your device information, messages, contacts, location, or any other personal data on any server. Your device stays your device — we don't track it, store it, or share it.",
           ],
         },
         {
-          heading: "2. How We Use Your Information",
+          heading: "2. What We Don't Collect",
           body: [
-            "Your data is used exclusively to connect you with online consultants, manage appointment scheduling, send session reminders, and improve app reliability.",
-            "We do not use sensitive health or mental wellness conversations for advertising, profiling, or third-party marketing.",
+            "• Device information (model, IMEI, hardware details)",
+            "• Your messages or chat history on your device",
+            "• Contact list or address book",
+            "• GPS location or location history",
+            "• Photos, videos, or media files",
+            "• Browser history or app usage data",
           ],
         },
         {
-          heading: "3. Data Confidentiality & Security",
+          heading: "3. Data Protection & Safety — Your Responsibility During Consultations",
           body: [
-            "All communications between the Speak Anything Android app and our servers are encrypted in transit using industry-standard HTTPS/TLS protocols.",
-            "Access to consultation records is restricted strictly to authorized personnel and the assigned consultant needed to deliver your service.",
+            "Important Warning: Our consultants will never ask for any personal details or financial information. If a consultant asks for such details during your consultancy or therapy session, please share only relevant information — never share everything.",
+            "User Responsibility: In case of any privacy leak, the user will be responsible for sharing the details. The company never shares your details with any consultant or any third party. You are in full control of what you choose to share during your session.",
+            "Safety Guidelines: Never share bank account or credit card details; Do not share OTPs, passwords, or PINs; Avoid sharing your full address or identity documents; Share only information relevant to your consultation; Report any consultant who asks for personal/financial details.",
           ],
         },
         {
-          heading: "4. Third-Party Sharing",
+          heading: "4. Conversation Policy",
           body: [
-            "Sweet App does not sell, rent, or trade your personal information. Data is shared only with essential infrastructure providers (such as secure cloud hosting) bound by strict confidentiality obligations, or when required by applicable law.",
+            "Conversation Storage & Monitoring: Conversations will be saved on the server for company monitoring purposes only. This is to ensure the quality of service and safety of our users. These conversations will never be shared with anyone — not even with the consultant or any third party.",
+            "Auto-Deletion: All conversation records are automatically deleted after 30 days from the server. No permanent record is kept.",
+            "No Third-Party Access: Conversations are never shared with consultants, advertisers, or any third-party services.",
           ],
         },
         {
-          heading: "5. Medical Disclaimer",
+          heading: "5. Questions & Support",
           body: [
-            "Speak Anything provides online wellness and health consultation support. It is not a substitute for emergency medical services. If you are experiencing a medical emergency or crisis, please contact your local emergency number immediately.",
+            "If you have any questions or concerns regarding our Privacy Policy, please contact us at support@speakanything.com or sweetappsmail@gmail.com.",
+          ],
+        },
+      ],
+    },
+    refundPolicy: {
+      effectiveDate: "January 1, 2026",
+      summary:
+        "Understand our consultation disconnect rules, Google Play refund terms, and wallet defaulter policy for Speak Anything.",
+      sections: [
+        {
+          heading: "1. Eligible for Disconnect",
+          body: [
+            "In case of a technical issue or bad consultant behaviour, you can disconnect the conversation within one minute. The service charge will not be applied if you disconnect promptly.",
           ],
         },
         {
-          heading: "6. Your Rights & Contact",
+          heading: "2. Refund Request Rejection",
           body: [
-            "You may request access to, correction of, or deletion of your account and consultation records at any time by contacting sweetappsmail@gmail.com.",
+            "If the conversation goes on for a longer duration and then you want to complain about the consultant or ask for a refund, the request will be rejected. Please disconnect immediately whenever you feel low or less interested in the conversation. Do not continue a session you are unhappy with.",
+          ],
+        },
+        {
+          heading: "3. Google Play Refund Warning",
+          body: [
+            "In case of a Google Play refund request, if the user has already used the service, the consumed balance will be deducted and may result in a negative wallet balance. Please make sure to recharge your wallet before using any service to avoid negative balance issues.",
+          ],
+        },
+        {
+          heading: "4. Key Takeaway",
+          body: [
+            "Disconnect immediately if you're not satisfied with the service. Don't continue a session hoping for a refund later. The sooner you disconnect (within 1 minute), the better your chances of avoiding charges.",
+          ],
+        },
+        {
+          heading: "5. Defaulter Policy (Negative Balance & Account Restrictions)",
+          body: [
+            "Defaulter User Warning: In case of a negative balance or negative wallet amount, the user will be marked as a defaulter. Additionally, the user's device will also be flagged, meaning no other person can use the same device for our services.",
+            "Consequences of Being a Defaulter: Your account will be permanently suspended; Your device will be blocked from creating new accounts; No other user can use the same device for Speak Anything services; Outstanding negative balance must be cleared to restore access.",
+            "How to Avoid Becoming a Defaulter: Always recharge your wallet before using any service; Recharge the wallet before deleting or logging out of your profile; Never leave your wallet with a negative balance; Monitor your wallet balance during long sessions.",
+          ],
+        },
+      ],
+    },
+    termsPolicy: {
+      effectiveDate: "January 1, 2026",
+      summary:
+        "General terms for using Speak Anything one-to-one human consultancy and therapy services.",
+      sections: [
+        {
+          heading: "1. Acceptance of Terms",
+          body: [
+            "By downloading and using the Speak Anything app, you agree to be bound by these Terms & Conditions, Privacy Policy, Refund Policy, and Defaulter Policy.",
+          ],
+        },
+        {
+          heading: "2. Service Description",
+          body: [
+            "Speak Anything provides one-to-one human consultancy and therapy services via chat and call. All consultants are real human beings — 0% AI is used in any conversation.",
+          ],
+        },
+        {
+          heading: "3. User Responsibility",
+          body: [
+            "Users are responsible for maintaining sufficient wallet balance before initiating any service. Users must not share sensitive personal or financial information with consultants beyond what is relevant to the consultation.",
+          ],
+        },
+        {
+          heading: "4. Consultant Conduct",
+          body: [
+            "Consultants are prohibited from asking for personal details, financial information, or any data beyond the scope of the consultation. Report any violation immediately.",
+          ],
+        },
+        {
+          heading: "5. Service Charges",
+          body: [
+            "Service charges are deducted from the user's in-app wallet. Charges apply per session based on duration. Users must maintain a positive wallet balance at all times.",
+          ],
+        },
+        {
+          heading: "6. Account Termination",
+          body: [
+            "Speak Anything reserves the right to terminate or suspend accounts that violate these terms, maintain negative balances, or engage in abusive behaviour toward consultants.",
+          ],
+        },
+        {
+          heading: "7. Limitation of Liability",
+          body: [
+            "Speak Anything is a platform that connects users with human consultants. The company is not liable for any advice given by consultants. Speak Anything is not a substitute for professional medical or psychological treatment.",
+          ],
+        },
+        {
+          heading: "8. Changes to Terms",
+          body: [
+            "Speak Anything reserves the right to modify these terms at any time. Users will be notified of significant changes through the app. Continued use of the service constitutes acceptance of updated terms.",
+            "For any questions regarding these terms, contact support@speakanything.com or sweetappsmail@gmail.com.",
           ],
         },
       ],
     },
   },
   {
-    slug: "mysolar-supervisor",
+    slug: "mysolarsupervisor",
     name: "MySolar Supervisor",
     tagline: "3D Model Presentation for Solar Installation & Service",
     shortDescription:
@@ -165,11 +286,23 @@ export const APPS_DATA: AppItem[] = [
       "MySolar Supervisor is a specialized Android application developed by Sweet App for solar engineers, supervisors, and installation teams. It enables clear 3D model presentations of solar panel layouts, rooftop mounting structures, shading previews, and ongoing maintenance and service workflows so clients and field teams stay aligned from proposal to commissioning.",
     category: "Solar Engineering & 3D Visualization",
     platform: "Android",
-    packageId: "com.sweetapp.mysolarsupervisor",
+    packageId: "com.sweetapps.mysolarsupervisor",
     playStoreUrl:
-      "https://play.google.com/store/apps/details?id=com.sweetapp.mysolarsupervisor",
+      "https://play.google.com/store/apps/details?id=com.sweetapps.mysolarsupervisor",
     version: "2.1.0",
     accentColor: "amber",
+    seo: {
+      title: "MySolar Supervisor — 3D Model Solar Installation & Service Android App",
+      description:
+        "MySolar Supervisor by Sweet App provides interactive 3D model presentations for solar installation and service management on Android. View app details, privacy policy, and refund policy.",
+      keywords: [
+        "MySolar Supervisor",
+        "Sweet App",
+        "3D solar model presentation",
+        "solar installation app",
+        "solar service supervisor Android",
+      ],
+    },
     highlights: [
       "Interactive 3D solar rooftop & panel presentations",
       "Structured solar installation supervision checklists",
@@ -198,39 +331,151 @@ export const APPS_DATA: AppItem[] = [
       },
     ],
     privacyPolicy: {
-      effectiveDate: "January 1, 2026",
+      effectiveDate: "May 8, 2026",
       summary:
-        "MySolar Supervisor respects user and project privacy. Project diagrams, 3D solar models, and service logs are stored securely and used solely to deliver installation presentation and field supervision features.",
+        'Welcome to My Solar Supervisor ("we," "our," or "us"). We are committed to protecting your privacy and ensuring the security of your personal information when you use our website or mobile application.',
       sections: [
         {
-          heading: "1. Information We Collect",
+          heading: "1. Introduction",
           body: [
-            "MySolar Supervisor may collect account details (name, business email, role) along with solar project specifications, site photos, and service notes entered by supervisors.",
-            "Device camera or storage access, when granted, is used solely to attach installation inspection photos or save 3D presentation assets.",
+            'Welcome to My Solar Supervisor ("we," "our," or "us"). We are committed to protecting your privacy and ensuring the security of your personal information when you use our website or mobile application.',
           ],
         },
         {
-          heading: "2. How We Use Project & User Data",
+          heading: "2. Information We Collect",
           body: [
-            "Collected information is used to render 3D solar installation models, synchronize supervision checklists, maintain service history, and support technical troubleshooting.",
+            "During your use of our app and website, we may collect the following types of information:",
+            "• Personal Information: Name, email address, phone number, and address necessary to schedule and manage your solar installation.",
+            "• Installation Data: Details regarding your solar installation location, system preferences, and any special service requests.",
+            "• Service Usage Information: Data about your interactions with the app, including service requests, scheduling, and history of completed tasks.",
+            "• Payment Information: Payment details required for processing your solar installation or maintenance services.",
+            "All information collected is strictly used for providing and improving our services and is stored securely on our servers.",
           ],
         },
         {
-          heading: "3. Data Storage & Security",
+          heading: "3. How We Use Your Information",
           body: [
-            "Project assets and supervision records are protected using encrypted transport and authenticated access controls so only authorized team members can view or update site data.",
+            "Your personal data is used exclusively for the purpose of providing our solar-related services, including:",
+            "• Scheduling and managing solar installation appointments.",
+            "• Processing service requests such as solar plate washing, maintenance, and inspections.",
+            "• Communicating with you regarding service updates, notifications, and support.",
+            "• Calculating and informing you of the cost of additional services or add-ons requested through the app.",
+            "• Finalizing payment terms and installation agreements for requested services.",
+            "Each additional service requested may increase the total cost. Any add-on services requested after the initial agreement may result in a revised cost.",
           ],
         },
         {
-          heading: "4. Third-Party Services",
+          heading: "4. Data Security",
           body: [
-            "We do not sell user or client site data. Essential cloud storage or analytics tools, if enabled, are used strictly to keep the application stable and responsive.",
+            "We prioritize the security of your personal information. Measures include storing data securely on our servers with encryption, access controls, and limiting access to authorized personnel responsible for providing services.",
+            "We implement industry-standard security practices to protect against unauthorized access, misuse, or loss of data. Your personal data will never be sold, shared, or rented to third parties; it is used solely to provide the services you request.",
           ],
         },
         {
-          heading: "5. Data Retention & Deletion",
+          heading: "5. Refund and Transaction Policy",
           body: [
-            "Supervisors and account owners may request export or deletion of project files and account information at any time by writing to sweetappsmail@gmail.com.",
+            "We understand that unforeseen circumstances may arise. Our policies are as follows:",
+            "• Refunds will be considered only if the service is not provided.",
+            "• If the customer is not available on-site at the scheduled time, no refund will be issued.",
+            "• In case of transaction issues, payments will be refunded within 15–30 days.",
+            "• Any updates regarding refunds or transaction issues will be communicated via the app or by email at support@mysolarsupervisor.com.",
+          ],
+        },
+        {
+          heading: "6. Service Limitations",
+          body: [
+            "• Solar plate washing and other optional services may be available only in selected locations. Availability must be confirmed before payment.",
+            "• All costs for additional services are transparent and communicated upfront.",
+            "• Any modifications or additional service requests after the initial agreement may increase the cost of installation.",
+          ],
+        },
+        {
+          heading: "7. User Rights",
+          body: [
+            "You have the right to:",
+            "• Access the personal information we hold about you.",
+            "• Request corrections to any inaccurate or outdated information.",
+            "• Request deletion of your personal data, subject to legal or contractual obligations.",
+            "• Contact our support team to exercise your privacy rights.",
+          ],
+        },
+        {
+          heading: "8. Updates to Policy",
+          body: [
+            "We may update this Privacy Policy periodically to reflect changes in our services, legal obligations, or technology. The revised Privacy Policy will be posted with an updated effective date. We encourage you to review this policy regularly.",
+          ],
+        },
+        {
+          heading: "9. Contact Information",
+          body: [
+            "If you have questions or concerns about this Privacy Policy, please contact us:",
+            "SK INFRA — 61A Vinayak Vihar, Jhotwara, Jaipur, Rajasthan, India",
+            "Email: support@mysolarsupervisor.com | Phone: +91 91061 23142",
+          ],
+        },
+      ],
+    },
+    refundPolicy: {
+      effectiveDate: "May 8, 2026",
+      summary:
+        "Refund and Transaction Policy for My Solar Supervisor installation, solar plate washing, and maintenance services.",
+      sections: [
+        {
+          heading: "1. Refund Eligibility",
+          body: [
+            "Refunds will be considered only if the scheduled service is not provided.",
+            "If the customer is not available on-site at the scheduled time, no refund will be issued.",
+          ],
+        },
+        {
+          heading: "2. Transaction Issues & Refund Timeline",
+          body: [
+            "In case of transaction issues, payments will be refunded within 15–30 days.",
+            "Any updates regarding refunds or transaction issues will be communicated via the app or by email at support@mysolarsupervisor.com.",
+          ],
+        },
+        {
+          heading: "3. Service Availability & Additional Costs",
+          body: [
+            "Solar plate washing and other optional services may be available only in selected locations, and availability must be confirmed before payment.",
+            "All costs for additional services are communicated upfront. Any modifications or add-on service requests after the initial agreement may increase the total cost of installation.",
+          ],
+        },
+        {
+          heading: "4. Contact for Refund Support",
+          body: [
+            "For refund or transaction questions, contact support@mysolarsupervisor.com or sweetappsmail@gmail.com.",
+          ],
+        },
+      ],
+    },
+    termsPolicy: {
+      effectiveDate: "January 1, 2026",
+      summary:
+        "These Terms and Conditions govern your use of MySolar Supervisor for 3D solar model presentations, site supervision, and maintenance tracking.",
+      sections: [
+        {
+          heading: "1. License & Permitted Use",
+          body: [
+            "Sweet App grants authorized users a non-exclusive, non-transferable license to use MySolar Supervisor for solar installation presentations and field supervision.",
+          ],
+        },
+        {
+          heading: "2. Engineering Verification",
+          body: [
+            "3D models and layout presentations in MySolar Supervisor support client visualization and site coordination. Final structural, electrical, and safety sign-offs must follow certified local engineering codes.",
+          ],
+        },
+        {
+          heading: "3. Account & Content Ownership",
+          body: [
+            "You retain ownership of the site photos, project records, and client specifications you upload. Sweet App retains rights to the application software and 3D rendering platform.",
+          ],
+        },
+        {
+          heading: "4. Contact",
+          body: [
+            "For questions regarding MySolar Supervisor terms, please write to sweetappsmail@gmail.com.",
           ],
         },
       ],

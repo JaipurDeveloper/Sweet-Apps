@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/data/apps";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,12 +16,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Sweet App — Android App & Website Development Studio",
     template: "%s | Sweet App",
   },
   description:
     "Sweet App builds purposeful Android applications and modern websites—including Speak Anything for online health consultations and MySolar Supervisor for 3D solar installation presentations.",
+  keywords: [
+    "Sweet App",
+    "Android App Development",
+    "Website Development",
+    "Speak Anything",
+    "MySolar Supervisor",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Sweet App",
+    title: "Sweet App — Android App & Website Development Studio",
+    description:
+      "Sweet App creates dependable Android apps and modern websites, including Speak Anything and MySolar Supervisor.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sweet App — Android App & Website Development Studio",
+    description:
+      "Sweet App creates dependable Android apps and modern websites, including Speak Anything and MySolar Supervisor.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

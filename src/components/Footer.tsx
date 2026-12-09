@@ -19,7 +19,7 @@ export function Footer() {
                 <p className="text-base font-bold text-white leading-none">
                   {COMPANY_INFO.name}
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="mt-0.5 text-xs text-slate-400">
                   {COMPANY_INFO.tagline}
                 </p>
               </div>
@@ -66,25 +66,41 @@ export function Footer() {
           {/* Apps & Policies */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Apps &amp; Privacy Policies
+              Apps &amp; Policies
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2 text-sm">
               {APPS_DATA.map((app) => (
                 <React.Fragment key={app.slug}>
-                  <li>
+                  <li className="pt-1 first:pt-0">
                     <Link
-                      href={`/apps/${app.slug}`}
-                      className="font-medium text-slate-300 transition-colors hover:text-white"
+                      href={`/${app.slug}`}
+                      className="font-medium text-slate-200 transition-colors hover:text-white"
                     >
                       {app.name}
                     </Link>
                   </li>
                   <li>
                     <Link
-                      href={`/apps/${app.slug}/privacy-policy`}
+                      href={`/${app.slug}/private_policy`}
                       className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
                     >
-                      ↳ {app.name} Privacy Policy
+                      ↳ Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={`/${app.slug}/refund_policy`}
+                      className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
+                    >
+                      ↳ Refund Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={`/${app.slug}/terms_and_conditions`}
+                      className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
+                    >
+                      ↳ Terms &amp; Conditions
                     </Link>
                   </li>
                 </React.Fragment>

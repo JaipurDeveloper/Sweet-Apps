@@ -96,7 +96,7 @@ export default function HomePage() {
                   {APPS_DATA.map((app) => (
                     <Link
                       key={app.slug}
-                      href={`/apps/${app.slug}`}
+                      href={`/${app.slug}`}
                       className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
                     >
                       <div>
