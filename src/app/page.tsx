@@ -1,18 +1,39 @@
 import React from "react";
 import Link from "next/link";
-import { APPS_DATA, COMPANY_INFO } from "@/data/apps";
+import { COMPANY_INFO, SHOWCASE_APPS } from "@/data/apps";
 import { AppsShowcase } from "@/components/AppsShowcase";
 import {
   AndroidIcon,
   ArrowRightIcon,
+  CarIcon,
   CheckIcon,
+  DroneIcon,
   GlobeIcon,
   HeartPulseIcon,
   MailIcon,
+  MapPinShieldIcon,
   ShieldCheckIcon,
+  SmsBlastIcon,
   SparklesIcon,
   Sun3DIcon,
 } from "@/components/Icons";
+
+function getMiniIcon(id: string) {
+  switch (id) {
+    case "my-gaddy":
+      return <CarIcon className="h-4 w-4 text-white" />;
+    case "flysim-drone":
+      return <DroneIcon className="h-4 w-4 text-white" />;
+    case "solar-planner":
+      return <Sun3DIcon className="h-4 w-4 text-white" />;
+    case "speak-anything":
+      return <HeartPulseIcon className="h-4 w-4 text-white" />;
+    case "sms-blast":
+      return <SmsBlastIcon className="h-4 w-4 text-white" />;
+    default:
+      return <MapPinShieldIcon className="h-4 w-4 text-white" />;
+  }
+}
 
 export default function HomePage() {
   return (
@@ -55,7 +76,7 @@ export default function HomePage() {
                   href="#apps"
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition-all hover:opacity-95"
                 >
-                  Explore Our Apps
+                  Explore Our Showcase
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 <Link
@@ -69,72 +90,58 @@ export default function HomePage() {
               <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-slate-300">
                 <div className="flex items-center gap-2">
                   <AndroidIcon className="h-4 w-4 text-emerald-400" />
-                  <span>Google Play Store Published</span>
+                  <span>Custom Android Engineering</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <GlobeIcon className="h-4 w-4 text-sky-400" />
-                  <span>Next.js &amp; Modern Web Engineering</span>
+                  <span>Next.js &amp; Modern Web Systems</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheckIcon className="h-4 w-4 text-indigo-300" />
-                  <span>Privacy-First Products</span>
+                  <span>Maps, 3D, Drones &amp; Real-Time Comms</span>
                 </div>
               </div>
             </div>
 
-            {/* Studio Summary Card */}
+            {/* Studio Domain Highlights Card (No app detail links on homepage) */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md sm:p-8">
                 <div className="flex items-center justify-between border-b border-white/15 pb-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
-                      Sweet App Portfolio
+                      What We Build
                     </p>
                     <p className="mt-0.5 text-lg font-bold text-white">
-                      Live Products &amp; Services
+                      Multi-Domain App Showcase
                     </p>
                   </div>
                   <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    Active Studio
+                    6+ Domains
                   </span>
                 </div>
 
-                <div className="mt-5 space-y-3.5">
-                  {APPS_DATA.map((app) => {
-                    const isEmerald = app.accentColor === "emerald";
-                    return (
-                      <Link
-                        key={app.slug}
-                        href={`/${app.slug}.html`}
-                        className="group flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 transition-all hover:border-indigo-400/50 hover:bg-slate-900/80"
+                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {SHOWCASE_APPS.map((item) => (
+                    <a
+                      key={item.id}
+                      href="#apps"
+                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-3 transition-colors hover:border-indigo-400/50 hover:bg-slate-900/80"
+                    >
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.accentGradient}`}
                       >
-                        <div className="flex items-start gap-3">
-                          <div
-                            className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm ${
-                              isEmerald
-                                ? "from-emerald-500 to-teal-600"
-                                : "from-amber-500 to-orange-600"
-                            }`}
-                          >
-                            {app.slug === "speakanything" ? (
-                              <HeartPulseIcon className="h-5 w-5" />
-                            ) : (
-                              <Sun3DIcon className="h-5 w-5" />
-                            )}
-                          </div>
-                          <div>
-                            <p className="text-sm font-bold text-white group-hover:text-indigo-200">
-                              {app.name}
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                              {app.shortDescription}
-                            </p>
-                          </div>
-                        </div>
-                        <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-indigo-300 transition-transform group-hover:translate-x-0.5" />
-                      </Link>
-                    );
-                  })}
+                        {getMiniIcon(item.id)}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-white">
+                          {item.name}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-300">
+                          {item.category}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-5 text-center">
@@ -225,7 +232,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Apps Showcase Section */}
+      {/* Apps Showcase Section (Different types of apps created) */}
       <AppsShowcase />
 
       {/* Company Information Section */}
@@ -240,13 +247,12 @@ export default function HomePage() {
                 Engineering Software That People Can Trust
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                At <strong>{COMPANY_INFO.name}</strong>, we focus on clarity,
-                dependability, and user respect. Whether building confidential
-                teleconsultation tools like <strong>Speak Anything</strong> or
-                interactive 3D solar visualization tools like{" "}
-                <strong>MySolar Supervisor</strong>, every Android app and
-                website we deliver is engineered for real-world usability and
-                transparent privacy practices.
+                At <strong>{COMPANY_INFO.name}</strong>, we build dependable
+                mobile and web products across diverse industries—from city cab
+                services, autonomous drone waypoint &amp; AI farm imaging, and 3D
+                solar shadow planners to real-time audio/video consultation,
+                single-click bulk SMS platforms, e-commerce, Google Maps, and
+                location safety systems.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -263,13 +269,13 @@ export default function HomePage() {
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-                    Compliance
+                    Domains
                   </p>
                   <p className="mt-1 text-sm font-bold text-slate-900">
-                    Clear Policies
+                    3D, Maps &amp; Comms
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Transparent privacy documentation for every app.
+                    Mobility, drones, solar, messaging, and e-commerce.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -292,8 +298,8 @@ export default function HomePage() {
                   Company Contact Details
                 </h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  Have a project idea for an Android app or website, or need app
-                  support? Reach out to our team.
+                  Have a project idea for an Android app or website? Reach out
+                  to our engineering team.
                 </p>
 
                 <dl className="mt-6 space-y-4 text-sm">
@@ -347,8 +353,8 @@ export default function HomePage() {
               Have Questions About Our Apps or Services?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">
-              Whether you&apos;re looking for custom Android development, a
-              modern Next.js website, or policy support for our apps, we&apos;re
+              Whether you&apos;re looking for custom Android development, drone
+              algorithms, 3D modeling tools, or a modern website, we&apos;re
               here to help.
             </p>
             <a

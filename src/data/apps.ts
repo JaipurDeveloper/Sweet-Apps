@@ -38,6 +38,117 @@ export interface AppItem {
   termsPolicy: PolicyDocument;
 }
 
+export interface ShowcaseAppItem {
+  id: "my-gaddy" | "flysim-drone" | "solar-planner" | "speak-anything" | "sms-blast" | "more-apps";
+  name: string;
+  category: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  accentGradient: string;
+  badgeClasses: string;
+  checkColor: string;
+}
+
+export const SHOWCASE_APPS: ShowcaseAppItem[] = [
+  {
+    id: "my-gaddy",
+    name: "My Gaddy Cab Service",
+    category: "Mobility & Ride-Hailing",
+    tagline: "Cheap & Comfortable Intra-City Cab Service in India",
+    description:
+      "A city cab booking platform built for India to deliver affordable, comfortable, and dependable local rides. Features fast cab discovery, transparent city fare estimates, live driver-rider GPS tracking, ride status updates, and smooth daily commute management.",
+    highlights: [
+      "Cheap & comfortable intra-city rides across India",
+      "Transparent fare estimation & instant booking",
+      "Live driver tracking & seamless trip management",
+    ],
+    accentGradient: "from-indigo-500 to-blue-600",
+    badgeClasses: "border-indigo-200 bg-indigo-50 text-indigo-700",
+    checkColor: "text-indigo-600",
+  },
+  {
+    id: "flysim-drone",
+    name: "FlySim Drone Algorithm",
+    category: "Drone & AI Flight Path",
+    tagline: "Custom Boundary Flight, Automated Waypoints & Farm Imaging",
+    description:
+      "Custom drone flight algorithm support enabling operators to define custom geofence boundaries, automatically generate optimal waypoint flight paths, and capture precision aerial farm imagery with AI-like coverage planning.",
+    highlights: [
+      "Custom flight boundary & geofence setup",
+      "Automated waypoint path generation",
+      "AI-style automated farm image capture",
+    ],
+    accentGradient: "from-sky-500 to-cyan-600",
+    badgeClasses: "border-sky-200 bg-sky-50 text-sky-700",
+    checkColor: "text-sky-600",
+  },
+  {
+    id: "solar-planner",
+    name: "Solar Installation Application",
+    category: "Clean-Tech & 3D Modeling",
+    tagline: "3D Solar Planner with Month & Time-Wise Shadow Simulation",
+    description:
+      "An interactive 3D modeling solar planner designed before solar plant installation. Users can create custom 3D rooftop objects and obstacles, inspect accurate month-wise and time-wise shadow movement, and optimize panel placement for maximum yield.",
+    highlights: [
+      "3D modeling solar plant planner before installation",
+      "Month-wise & time-wise shadow analysis",
+      "Custom 3D objects & obstacle shadow creation",
+    ],
+    accentGradient: "from-amber-500 to-orange-600",
+    badgeClasses: "border-amber-200 bg-amber-50 text-amber-700",
+    checkColor: "text-amber-600",
+  },
+  {
+    id: "speak-anything",
+    name: "Speak Anything",
+    category: "Teleconsultation Platform",
+    tagline: "Stable Audio, Video & Chat Consultation Service",
+    description:
+      "A reliable consultation application engineered for stable real-time audio calls, clear video sessions, and responsive live chat conversations—delivering dependable 1-on-1 human communication for consultant services.",
+    highlights: [
+      "Stable real-time audio & video calling",
+      "Instant 1-on-1 chat conversation system",
+      "Built for high-reliability consultant services",
+    ],
+    accentGradient: "from-emerald-500 to-teal-600",
+    badgeClasses: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    checkColor: "text-emerald-600",
+  },
+  {
+    id: "sms-blast",
+    name: "SMS Blast",
+    category: "Bulk Messaging & Founder Product",
+    tagline: "Send Bulk SMS Campaigns in a Single Click",
+    description:
+      "Created and founded by our team, SMS Blast empowers businesses and organizations to dispatch bulk SMS messages to large recipient lists in a single click—streamlining notifications, alerts, and outreach campaigns.",
+    highlights: [
+      "Founder-built bulk SMS broadcasting engine",
+      "Send bulk SMS to lists in a single click",
+      "Fast delivery workflows & contact management",
+    ],
+    accentGradient: "from-purple-500 to-violet-600",
+    badgeClasses: "border-purple-200 bg-purple-50 text-purple-700",
+    checkColor: "text-purple-600",
+  },
+  {
+    id: "more-apps",
+    name: "E-Commerce, Maps & Safety Apps",
+    category: "Custom Mobile & Geo Solutions",
+    tagline: "Storefronts, Google Maps, Live Location Tracking & Safety",
+    description:
+      "Many more tailored applications built across e-commerce shopping platforms, Google Maps route & place integrations, real-time GPS location tracking, and personal or fleet safety alert features.",
+    highlights: [
+      "Custom e-commerce & order-flow mobile apps",
+      "Google Maps integration & live location tracking",
+      "Built-in SOS alerts & safety monitoring features",
+    ],
+    accentGradient: "from-rose-500 to-pink-600",
+    badgeClasses: "border-rose-200 bg-rose-50 text-rose-700",
+    checkColor: "text-rose-600",
+  },
+];
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://sweetapp.studio";

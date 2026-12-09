@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { APPS_DATA, COMPANY_INFO } from "@/data/apps";
+import { COMPANY_INFO, SHOWCASE_APPS } from "@/data/apps";
 import { BrandLogo } from "./Icons";
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
             <Link href="/index.html" className="inline-flex items-center gap-2.5">
               <BrandLogo className="h-9 w-9" />
               <div>
-                <p className="text-base font-bold text-white leading-none">
+                <p className="text-base font-bold leading-none text-white">
                   {COMPANY_INFO.name}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-400">
@@ -63,47 +63,21 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Apps & Policies */}
+          {/* Showcase Solutions (No app detail links on homepage) */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Apps &amp; Policies
+              Solutions Showcase
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
-              {APPS_DATA.map((app) => (
-                <React.Fragment key={app.slug}>
-                  <li className="pt-1 first:pt-0">
-                    <Link
-                      href={`/${app.slug}.html`}
-                      className="font-medium text-slate-200 transition-colors hover:text-white"
-                    >
-                      {app.name}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${app.slug}/private_policy.html`}
-                      className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
-                    >
-                      ↳ Privacy Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${app.slug}/refund_policy.html`}
-                      className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
-                    >
-                      ↳ Refund Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${app.slug}/terms_and_conditions.html`}
-                      className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
-                    >
-                      ↳ Terms &amp; Conditions
-                    </Link>
-                  </li>
-                </React.Fragment>
+              {SHOWCASE_APPS.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href="/index.html#apps"
+                    className="text-slate-400 transition-colors hover:text-indigo-400"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -124,7 +98,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <span className="block text-xs text-slate-500">Working Hours</span>
+                <span className="block text-xs text-slate-500">
+                  Working Hours
+                </span>
                 <span>{COMPANY_INFO.hours}</span>
               </li>
             </ul>
@@ -132,9 +108,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>
-            © 2026 {COMPANY_INFO.name}. All rights reserved.
-          </p>
+          <p>© 2026 {COMPANY_INFO.name}. All rights reserved.</p>
           <p>{COMPANY_INFO.address}</p>
         </div>
       </div>
