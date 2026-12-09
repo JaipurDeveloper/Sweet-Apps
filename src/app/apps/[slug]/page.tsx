@@ -64,7 +64,7 @@ export default async function AppDetailPage({
                     : "bg-amber-500 text-white"
                 }`}
               >
-                {app.slug === "speak-anything" ? (
+                {app.slug === "speakanything" ? (
                   <HeartPulseIcon className="h-8 w-8" />
                 ) : (
                   <Sun3DIcon className="h-8 w-8" />

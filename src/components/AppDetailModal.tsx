@@ -72,7 +72,7 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
             <div
               className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm ${iconWrapClasses}`}
             >
-              {app.slug === "speak-anything" ? (
+              {app.slug === "speakanything" ? (
                 <HeartPulseIcon className="h-6 w-6" />
               ) : (
                 <Sun3DIcon className="h-6 w-6" />
