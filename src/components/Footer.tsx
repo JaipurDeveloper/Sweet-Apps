@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Mission */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link href="/index.html" className="inline-flex items-center gap-2.5">
               <BrandLogo className="h-9 w-9" />
               <div>
                 <p className="text-base font-bold text-white leading-none">
@@ -38,7 +38,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/#services"
+                  href="/index.html#services"
                   className="text-slate-400 transition-colors hover:text-white"
                 >
                   Android App Development
@@ -46,7 +46,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#services"
+                  href="/index.html#services"
                   className="text-slate-400 transition-colors hover:text-white"
                 >
                   Website Design &amp; Engineering
@@ -54,7 +54,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#company"
+                  href="/index.html#company"
                   className="text-slate-400 transition-colors hover:text-white"
                 >
                   About Sweet App
@@ -73,7 +73,7 @@ export function Footer() {
                 <React.Fragment key={app.slug}>
                   <li className="pt-1 first:pt-0">
                     <Link
-                      href={`/${app.slug}`}
+                      href={`/${app.slug}.html`}
                       className="font-medium text-slate-200 transition-colors hover:text-white"
                     >
                       {app.name}
@@ -81,7 +81,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link
-                      href={`/${app.slug}/private_policy`}
+                      href={`/${app.slug}/private_policy.html`}
                       className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
                     >
                       ↳ Privacy Policy
@@ -89,7 +89,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link
-                      href={`/${app.slug}/refund_policy`}
+                      href={`/${app.slug}/refund_policy.html`}
                       className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
                     >
                       ↳ Refund Policy
@@ -97,7 +97,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link
-                      href={`/${app.slug}/terms_and_conditions`}
+                      href={`/${app.slug}/terms_and_conditions.html`}
                       className="text-xs text-slate-400 transition-colors hover:text-indigo-400"
                     >
                       ↳ Terms &amp; Conditions

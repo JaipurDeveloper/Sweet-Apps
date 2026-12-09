@@ -25,11 +25,11 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `/${app.slug}/terms_and_conditions`,
+      canonical: `/${app.slug}/terms_and_conditions.html`,
     },
     openGraph: {
       type: "article",
-      url: `${SITE_URL}/${app.slug}/terms_and_conditions`,
+      url: `${SITE_URL}/${app.slug}/terms_and_conditions.html`,
       title,
       description,
       siteName: COMPANY_INFO.name,

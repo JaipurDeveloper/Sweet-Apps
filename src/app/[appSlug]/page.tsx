@@ -32,11 +32,11 @@ export async function generateMetadata({
     description: app.seo.description,
     keywords: app.seo.keywords,
     alternates: {
-      canonical: `/${app.slug}`,
+      canonical: `/${app.slug}.html`,
     },
     openGraph: {
       type: "website",
-      url: `${SITE_URL}/${app.slug}`,
+      url: `${SITE_URL}/${app.slug}.html`,
       title: app.seo.title,
       description: app.seo.description,
       siteName: COMPANY_INFO.name,
@@ -69,13 +69,13 @@ export default async function AppDetailPage({
     applicationCategory: app.category,
     softwareVersion: app.version,
     description: app.fullDescription,
-    url: `${SITE_URL}/${app.slug}`,
+    url: `${SITE_URL}/${app.slug}.html`,
     downloadUrl: app.playStoreUrl,
     publisher: {
       "@type": "Organization",
       name: COMPANY_INFO.name,
       email: COMPANY_INFO.email,
-      url: SITE_URL,
+      url: `${SITE_URL}/index.html`,
     },
   };
 
@@ -83,20 +83,20 @@ export default async function AppDetailPage({
     {
       title: "Privacy Policy",
       description: `Read how ${app.name} protects your personal data, conversations, and safety.`,
-      href: `/${app.slug}/private_policy`,
-      pathLabel: `/${app.slug}/private_policy`,
+      href: `/${app.slug}/private_policy.html`,
+      pathLabel: `/${app.slug}/private_policy.html`,
     },
     {
       title: "Refund Policy",
       description: `Review disconnect windows, refund terms, and account rules for ${app.name}.`,
-      href: `/${app.slug}/refund_policy`,
-      pathLabel: `/${app.slug}/refund_policy`,
+      href: `/${app.slug}/refund_policy.html`,
+      pathLabel: `/${app.slug}/refund_policy.html`,
     },
     {
       title: "Terms & Conditions",
       description: `Understand the terms governing use of ${app.name}.`,
-      href: `/${app.slug}/terms_and_conditions`,
-      pathLabel: `/${app.slug}/terms_and_conditions`,
+      href: `/${app.slug}/terms_and_conditions.html`,
+      pathLabel: `/${app.slug}/terms_and_conditions.html`,
     },
   ];
 
@@ -119,7 +119,7 @@ export default async function AppDetailPage({
           <nav aria-label="Breadcrumb" className="text-sm text-slate-300">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link href="/" className="hover:text-white">
+                <Link href="/index.html" className="hover:text-white">
                   Home
                 </Link>
               </li>
@@ -127,7 +127,7 @@ export default async function AppDetailPage({
                 /
               </li>
               <li>
-                <Link href="/#apps" className="hover:text-white">
+                <Link href="/index.html#apps" className="hover:text-white">
                   Apps
                 </Link>
               </li>

@@ -105,7 +105,7 @@ export default function HomePage() {
                     return (
                       <Link
                         key={app.slug}
-                        href={`/${app.slug}`}
+                        href={`/${app.slug}.html`}
                         className="group flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 transition-all hover:border-indigo-400/50 hover:bg-slate-900/80"
                       >
                         <div className="flex items-start gap-3">

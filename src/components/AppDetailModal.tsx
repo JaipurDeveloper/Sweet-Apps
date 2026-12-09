@@ -282,13 +282,13 @@ export function AppDetailModal({ app, onClose }: AppDetailModalProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
             <Link
-              href={`/apps/${app.slug}`}
+              href={`/apps/${app.slug}.html`}
               className="text-indigo-600 hover:text-indigo-700 hover:underline"
             >
               Open Full App Page →
             </Link>
             <Link
-              href={`/apps/${app.slug}/privacy-policy`}
+              href={`/apps/${app.slug}/privacy-policy.html`}
               className="text-slate-600 hover:text-slate-900 hover:underline"
             >
               Standalone Privacy Policy URL →

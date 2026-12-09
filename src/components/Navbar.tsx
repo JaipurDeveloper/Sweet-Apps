@@ -5,10 +5,10 @@ import Link from "next/link";
 import { BrandLogo } from "./Icons";
 
 const NAV_LINKS = [
-  { label: "Services", href: "/#services" },
-  { label: "Apps", href: "/#apps" },
-  { label: "About Company", href: "/#company" },
-  { label: "Contact", href: "/#footer" },
+  { label: "Services", href: "/index.html#services" },
+  { label: "Apps", href: "/index.html#apps" },
+  { label: "About Company", href: "/index.html#company" },
+  { label: "Contact", href: "/index.html#footer" },
 ];
 
 export function Navbar() {
@@ -18,7 +18,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
-          href="/"
+          href="/index.html"
           className="flex items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-90"
         >
           <BrandLogo className="h-9 w-9 shrink-0" />
@@ -43,7 +43,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link
-            href="/#apps"
+            href="/index.html#apps"
             className="rounded-full bg-gradient-to-r from-indigo-600 to-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md"
           >
             Explore Apps
@@ -87,7 +87,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              href="/#apps"
+              href="/index.html#apps"
               onClick={() => setMobileOpen(false)}
               className="mt-1 rounded-full bg-gradient-to-r from-indigo-600 to-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:opacity-95"
             >

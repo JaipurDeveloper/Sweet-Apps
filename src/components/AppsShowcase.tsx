@@ -50,7 +50,7 @@ export function AppsShowcase() {
                 />
 
                 <div>
-                  <Link href={`/${app.slug}`} className="block">
+                  <Link href={`/${app.slug}.html`} className="block">
                     <div className="flex items-start justify-between gap-4">
                       <div
                         className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md transition-transform duration-200 group-hover:scale-105 ${
@@ -117,7 +117,7 @@ export function AppsShowcase() {
                       </a>
                       <span aria-hidden="true">•</span>
                       <Link
-                        href={`/${app.slug}/private_policy`}
+                        href={`/${app.slug}/private_policy.html`}
                         className="inline-flex items-center gap-1 hover:text-indigo-600 hover:underline"
                       >
                         <ShieldCheckIcon className="h-3.5 w-3.5 text-indigo-500" />
@@ -125,7 +125,7 @@ export function AppsShowcase() {
                       </Link>
                       <span aria-hidden="true">•</span>
                       <Link
-                        href={`/${app.slug}/refund_policy`}
+                        href={`/${app.slug}/refund_policy.html`}
                         className="hover:text-indigo-600 hover:underline"
                       >
                         Refund Policy
@@ -133,7 +133,7 @@ export function AppsShowcase() {
                     </div>
 
                     <Link
-                      href={`/${app.slug}`}
+                      href={`/${app.slug}.html`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors group-hover:bg-indigo-600"
                     >
                       View App Detail

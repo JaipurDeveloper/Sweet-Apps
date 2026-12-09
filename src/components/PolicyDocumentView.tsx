@@ -375,20 +375,20 @@ export function PolicyDocumentView({
   backHref,
 }: PolicyDocumentViewProps) {
   const tabs = [
-    { label: "App Detail", href: backHref || `/${app.slug}`, active: false },
+    { label: "App Detail", href: backHref || `/${app.slug}.html`, active: false },
     {
       label: "Privacy Policy",
-      href: `/${app.slug}/private_policy`,
+      href: `/${app.slug}/private_policy.html`,
       active: activeRoute === "private_policy",
     },
     {
       label: "Refund Policy",
-      href: `/${app.slug}/refund_policy`,
+      href: `/${app.slug}/refund_policy.html`,
       active: activeRoute === "refund_policy",
     },
     {
       label: "Terms & Conditions",
-      href: `/${app.slug}/terms_and_conditions`,
+      href: `/${app.slug}/terms_and_conditions.html`,
       active: activeRoute === "terms_and_conditions",
     },
   ];
@@ -416,7 +416,7 @@ export function PolicyDocumentView({
             <nav aria-label="Breadcrumb" className="text-sm text-slate-300">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
-                  <Link href="/" className="hover:text-white">
+                  <Link href="/index.html" className="hover:text-white">
                     Home
                   </Link>
                 </li>
@@ -425,7 +425,7 @@ export function PolicyDocumentView({
                 </li>
                 <li>
                   <Link
-                    href={backHref || `/${app.slug}`}
+                    href={backHref || `/${app.slug}.html`}
                     className="font-medium text-slate-200 hover:text-white"
                   >
                     {app.name}

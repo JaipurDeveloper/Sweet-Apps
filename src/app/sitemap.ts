@@ -6,25 +6,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const appRoutes: MetadataRoute.Sitemap = APPS_DATA.flatMap((app) => [
     {
-      url: `${SITE_URL}/${app.slug}`,
+      url: `${SITE_URL}/${app.slug}.html`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/${app.slug}/private_policy`,
+      url: `${SITE_URL}/${app.slug}/private_policy.html`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${SITE_URL}/${app.slug}/refund_policy`,
+      url: `${SITE_URL}/${app.slug}/refund_policy.html`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${SITE_URL}/${app.slug}/terms_and_conditions`,
+      url: `${SITE_URL}/${app.slug}/terms_and_conditions.html`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.5,
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: SITE_URL,
+      url: `${SITE_URL}/index.html`,
       lastModified,
       changeFrequency: "monthly",
       priority: 1,

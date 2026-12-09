@@ -19,6 +19,9 @@ export async function generateMetadata({
   return {
     title: `${app.name} Privacy Policy`,
     description: `Official privacy policy for ${app.name}, published by ${COMPANY_INFO.name}.`,
+    alternates: {
+      canonical: `/apps/${app.slug}/privacy-policy.html`,
+    },
   };
 }
 
@@ -38,7 +41,7 @@ export default async function AppPrivacyPolicyPage({
       title="Privacy Policy"
       policy={app.privacyPolicy}
       activeRoute="private_policy"
-      backHref={`/apps/${app.slug}`}
+      backHref={`/apps/${app.slug}.html`}
     />
   );
 }

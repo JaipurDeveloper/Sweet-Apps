@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Sweet App — Android App & Website Development Studio",
     description:
       "Sweet App creates dependable Android apps and modern websites, including Speak Anything and MySolar Supervisor.",
-    url: "/",
+    url: "/index.html",
   },
   twitter: {
     card: "summary_large_image",
