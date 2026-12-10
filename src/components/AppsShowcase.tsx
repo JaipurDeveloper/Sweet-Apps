@@ -1,30 +1,54 @@
 import React from "react";
 import { SHOWCASE_APPS, type ShowcaseAppItem } from "@/data/apps";
 import {
+  ActivityFitnessIcon,
   AndroidIcon,
+  BookOpenIcon,
   CarIcon,
   CheckIcon,
   DroneIcon,
   HeartPulseIcon,
+  LayersGeoIcon,
   MapPinShieldIcon,
+  ReceiptPosIcon,
   SmsBlastIcon,
   Sun3DIcon,
+  UsersSocialIcon,
+  WalletExpenseIcon,
 } from "./Icons";
 
-function getShowcaseIcon(id: ShowcaseAppItem["id"]) {
+export function ShowcaseIcon({
+  id,
+  className = "h-7 w-7",
+}: {
+  id: ShowcaseAppItem["id"];
+  className?: string;
+}) {
   switch (id) {
     case "my-gaddy":
-      return <CarIcon className="h-7 w-7" />;
+      return <CarIcon className={className} />;
     case "flysim-drone":
-      return <DroneIcon className="h-7 w-7" />;
+      return <DroneIcon className={className} />;
     case "solar-planner":
-      return <Sun3DIcon className="h-7 w-7" />;
+      return <Sun3DIcon className={className} />;
     case "speak-anything":
-      return <HeartPulseIcon className="h-7 w-7" />;
+      return <HeartPulseIcon className={className} />;
     case "sms-blast":
-      return <SmsBlastIcon className="h-7 w-7" />;
+      return <SmsBlastIcon className={className} />;
+    case "social-media":
+      return <UsersSocialIcon className={className} />;
+    case "mining-marking":
+      return <LayersGeoIcon className={className} />;
+    case "story-book":
+      return <BookOpenIcon className={className} />;
+    case "daily-expenses":
+      return <WalletExpenseIcon className={className} />;
+    case "inventory-billing":
+      return <ReceiptPosIcon className={className} />;
+    case "fitness-habit":
+      return <ActivityFitnessIcon className={className} />;
     case "more-apps":
-      return <MapPinShieldIcon className="h-7 w-7" />;
+      return <MapPinShieldIcon className={className} />;
   }
 }
 
@@ -44,9 +68,9 @@ export function AppsShowcase() {
             Different Types of Apps We Created
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            From city cab booking in India and autonomous drone flight algorithms
-            to 3D solar modeling, teleconsultation, bulk SMS, e-commerce, and
-            live safety tracking.
+            From city cab booking, drone flight algorithms, and 3D solar
+            modeling to social media, mining marking, story books, daily expense
+            tracking, POS billing, fitness, bulk SMS, and safety tools.
           </p>
         </div>
 
@@ -66,7 +90,7 @@ export function AppsShowcase() {
                   <div
                     className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.accentGradient} text-white shadow-md transition-transform duration-200 group-hover:scale-105`}
                   >
-                    {getShowcaseIcon(item.id)}
+                    <ShowcaseIcon id={item.id} className="h-7 w-7" />
                   </div>
 
                   <span

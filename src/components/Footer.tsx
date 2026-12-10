@@ -68,12 +68,12 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Solutions Showcase
             </h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
               {SHOWCASE_APPS.map((item) => (
                 <li key={item.id}>
                   <Link
                     href="/index.html#apps"
-                    className="text-slate-400 transition-colors hover:text-indigo-400"
+                    className="block truncate text-slate-400 transition-colors hover:text-indigo-400"
                   >
                     {item.name}
                   </Link>

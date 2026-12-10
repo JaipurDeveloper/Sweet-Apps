@@ -39,7 +39,19 @@ export interface AppItem {
 }
 
 export interface ShowcaseAppItem {
-  id: "my-gaddy" | "flysim-drone" | "solar-planner" | "speak-anything" | "sms-blast" | "more-apps";
+  id:
+    | "my-gaddy"
+    | "flysim-drone"
+    | "solar-planner"
+    | "speak-anything"
+    | "sms-blast"
+    | "social-media"
+    | "mining-marking"
+    | "story-book"
+    | "daily-expenses"
+    | "inventory-billing"
+    | "fitness-habit"
+    | "more-apps";
   name: string;
   category: string;
   tagline: string;
@@ -130,6 +142,102 @@ export const SHOWCASE_APPS: ShowcaseAppItem[] = [
     accentGradient: "from-purple-500 to-violet-600",
     badgeClasses: "border-purple-200 bg-purple-50 text-purple-700",
     checkColor: "text-purple-600",
+  },
+  {
+    id: "social-media",
+    name: "Social Media Application",
+    category: "Social & Community",
+    tagline: "Interactive Feeds, Short Reels, Stories & Real-Time Chat",
+    description:
+      "A modern social networking application featuring photo and short-video feeds, 24-hour stories, live likes and comments, follower graphs, direct messaging, and built-in community moderation controls.",
+    highlights: [
+      "Photo feeds, short video reels & 24-hour stories",
+      "Real-time comments, reactions & direct messaging",
+      "Creator profiles, push alerts & moderation tools",
+    ],
+    accentGradient: "from-fuchsia-500 to-pink-600",
+    badgeClasses: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700",
+    checkColor: "text-fuchsia-600",
+  },
+  {
+    id: "mining-marking",
+    name: "Mining Marking System",
+    category: "Industrial & Geo-Surveying",
+    tagline: "GPS Pit Boundaries, Excavation Zones & Site Mapping",
+    description:
+      "Field-ready mining marking application for plotting pit boundaries, mineral blocks, excavation zones, and haul routes on live GPS maps—helping site engineers monitor progress, safety perimeters, and daily extraction logs.",
+    highlights: [
+      "GPS pit boundary & excavation zone marking",
+      "Haul route plotting & safety perimeter zones",
+      "Daily field inspection logs & site surveying",
+    ],
+    accentGradient: "from-stone-600 to-slate-800",
+    badgeClasses: "border-slate-300 bg-slate-100 text-slate-700",
+    checkColor: "text-slate-700",
+  },
+  {
+    id: "story-book",
+    name: "Story Book Application",
+    category: "Publishing & Digital Reading",
+    tagline: "Illustrated Digital Stories with Audio Narration & Offline Mode",
+    description:
+      "An engaging digital story book platform featuring curated illustrated chapters, read-along audio narration, chapter bookmarking, eye-comfort dark reading mode, and offline story libraries for kids and avid readers.",
+    highlights: [
+      "Illustrated stories with read-along audio narration",
+      "Offline reading library & chapter bookmarks",
+      "Kid-friendly layout & eye-comfort dark mode",
+    ],
+    accentGradient: "from-orange-500 to-red-500",
+    badgeClasses: "border-orange-200 bg-orange-50 text-orange-700",
+    checkColor: "text-orange-600",
+  },
+  {
+    id: "daily-expenses",
+    name: "Daily Expenses Tracking",
+    category: "Personal Finance & Budgeting",
+    tagline: "One-Tap Expense Logs, Budgets & Monthly Analytics",
+    description:
+      "A fast daily expense and budget management application that lets users record everyday spending and income in seconds, set category budgets, inspect visual monthly charts, and export clean financial summaries.",
+    highlights: [
+      "One-tap daily spending & income logging",
+      "Category budget limits & visual monthly charts",
+      "Exportable PDF/CSV summaries & bill reminders",
+    ],
+    accentGradient: "from-teal-500 to-emerald-600",
+    badgeClasses: "border-teal-200 bg-teal-50 text-teal-700",
+    checkColor: "text-teal-600",
+  },
+  {
+    id: "inventory-billing",
+    name: "Smart Inventory & Billing POS",
+    category: "Retail & Business Operations",
+    tagline: "Barcode Scanning, Instant Invoicing & Stock Control",
+    description:
+      "A retail and warehouse management application featuring quick barcode scanning, instant GST/tax invoicing, real-time low-stock alerts, supplier ledger tracking, and daily sales analytics.",
+    highlights: [
+      "Barcode scanning & instant customer invoicing",
+      "Live stock level alerts & supplier ledgers",
+      "Daily sales, tax & profit reporting dashboard",
+    ],
+    accentGradient: "from-blue-600 to-indigo-700",
+    badgeClasses: "border-blue-200 bg-blue-50 text-blue-700",
+    checkColor: "text-blue-600",
+  },
+  {
+    id: "fitness-habit",
+    name: "Fitness & Habit Tracker",
+    category: "Health & Lifestyle",
+    tagline: "Daily Workout Logs, Hydration Alerts & Goal Streaks",
+    description:
+      "A personal wellness and habit-building application with customizable workout routines, daily hydration and step reminders, streak calendars, and visual weekly progress tracking.",
+    highlights: [
+      "Custom workout routines & daily activity logs",
+      "Smart water intake & habit streak reminders",
+      "Visual weekly & monthly goal progress charts",
+    ],
+    accentGradient: "from-lime-500 to-green-600",
+    badgeClasses: "border-lime-200 bg-lime-50 text-lime-700",
+    checkColor: "text-green-600",
   },
   {
     id: "more-apps",

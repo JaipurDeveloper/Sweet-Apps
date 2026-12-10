@@ -1,41 +1,19 @@
 import React from "react";
 import Link from "next/link";
 import { COMPANY_INFO, SHOWCASE_APPS } from "@/data/apps";
-import { AppsShowcase } from "@/components/AppsShowcase";
+import { AppsShowcase, ShowcaseIcon } from "@/components/AppsShowcase";
 import {
   AndroidIcon,
   ArrowRightIcon,
-  CarIcon,
   CheckIcon,
-  DroneIcon,
   GlobeIcon,
-  HeartPulseIcon,
   MailIcon,
-  MapPinShieldIcon,
   ShieldCheckIcon,
-  SmsBlastIcon,
   SparklesIcon,
-  Sun3DIcon,
 } from "@/components/Icons";
 
-function getMiniIcon(id: string) {
-  switch (id) {
-    case "my-gaddy":
-      return <CarIcon className="h-4 w-4 text-white" />;
-    case "flysim-drone":
-      return <DroneIcon className="h-4 w-4 text-white" />;
-    case "solar-planner":
-      return <Sun3DIcon className="h-4 w-4 text-white" />;
-    case "speak-anything":
-      return <HeartPulseIcon className="h-4 w-4 text-white" />;
-    case "sms-blast":
-      return <SmsBlastIcon className="h-4 w-4 text-white" />;
-    default:
-      return <MapPinShieldIcon className="h-4 w-4 text-white" />;
-  }
-}
-
 export default function HomePage() {
+  const heroHighlights = SHOWCASE_APPS.slice(0, 8);
   return (
     <>
       {/* Hero Section */}
@@ -116,21 +94,21 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    6+ Domains
+                    12+ Profiles
                   </span>
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {SHOWCASE_APPS.map((item) => (
+                  {heroHighlights.map((item) => (
                     <a
                       key={item.id}
                       href="#apps"
                       className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-3 transition-colors hover:border-indigo-400/50 hover:bg-slate-900/80"
                     >
                       <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.accentGradient}`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.accentGradient} text-white`}
                       >
-                        {getMiniIcon(item.id)}
+                        <ShowcaseIcon id={item.id} className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-white">
@@ -250,9 +228,10 @@ export default function HomePage() {
                 At <strong>{COMPANY_INFO.name}</strong>, we build dependable
                 mobile and web products across diverse industries—from city cab
                 services, autonomous drone waypoint &amp; AI farm imaging, and 3D
-                solar shadow planners to real-time audio/video consultation,
-                single-click bulk SMS platforms, e-commerce, Google Maps, and
-                location safety systems.
+                solar shadow planners to social media, mining marking, story
+                books, daily expense tracking, POS billing, real-time audio/video
+                consultation, single-click bulk SMS platforms, e-commerce,
+                Google Maps, and location safety systems.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
